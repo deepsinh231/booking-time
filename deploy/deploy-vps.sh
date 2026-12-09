@@ -41,7 +41,7 @@ echo "==> Building Next.js production app..."
 pnpm build
 
 echo "==> Installing systemd service ($SERVICE_NAME)..."
-sed "s|^ExecStart=.*|ExecStart=${NODE_BIN} ${APP_DIR}/node_modules/.bin/next start -p 6541|" \
+sed "s|^ExecStart=.*|ExecStart=${NODE_BIN} ${APP_DIR}/node_modules/next/dist/bin/next start -p 6541|" \
   "$APP_DIR/deploy/booking-time.service" > "/etc/systemd/system/${SERVICE_NAME}.service"
 
 # Ensure PATH includes Node's directory (helpful when using nvm)
