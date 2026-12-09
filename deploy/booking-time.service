@@ -9,7 +9,7 @@ WorkingDirectory=/var/www/booking-time
 Environment=NODE_ENV=production
 Environment=PORT=6541
 EnvironmentFile=/var/www/booking-time/.env
-ExecStart=/usr/bin/env pnpm start
+ExecStart=/usr/bin/env node /var/www/booking-time/node_modules/.bin/next start -p 6541
 Restart=always
 RestartSec=5
 StandardOutput=journal
