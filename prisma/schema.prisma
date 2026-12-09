@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StaffRole {
+  ADMIN
+  GATEKEEPER
+}
+
+enum BookingSource {
+  ONLINE
+  TEMPLE_COUNTER
+}
+
+enum PassDeliveryType {
+  DIGITAL_ONLY
+  PHYSICAL_PICKUP
+}
+
+enum PaymentMethod {
+  ONLINE_MOCK
+  COUNTER_CASH
+  COUNTER_UPI
+}
+
+enum PassType {
+  DAY_ADULT
+  DAY_CHILD
+  ALL_DAYS_ADULT
+  ALL_DAYS_CHILD
+  FAMILY_PASS
+  UNDER_5
+}
+
+model Gate {
+  id           String       @id @default(uuid())
+  name         String       @unique // e.g., "Gate 1 - Main North", "Gate 2 - VIP"
+  locationNote String?
+  isActive     Boolean      @default(true)
+  gatekeepers  StaffUser[]
+  checkInLogs  CheckInLog[]
+  createdAt    DateTime     @default(now())
+}
+
+model StaffUser {
+  id              String       @id @default(uuid())
+  name            String
+  email           String       @unique
+  passwordHash    String
+  role            StaffRole
+  isActive        Boolean      @default(true)
+
+  // Assigned Gate (required when role == GATEKEEPER, null for ADMIN)
+  gateId          String?
+  gate            Gate?        @relation(fields: [gateId], references: [id])
+
+  issuedBookings  Booking[]    @relation("IssuedByAdmin")
+  physicalPasses  Booking[]    @relation("PhysicalIssuedBy")
+  checkInLogs     CheckInLog[]
+  createdAt       DateTime     @default(now())
+}
+
+model Booking {
+  id                 String           @id @default(uuid())
+  bookingCode        String           @unique // Cryptographically random e.g., "GRB-9X7K2M4P"
+  qrToken            String           @unique // 24-char random hex token embedded in QR URL
+  source             BookingSource    @default(ONLINE)
+  passDeliveryType   PassDeliveryType @default(DIGITAL_ONLY)
+  paymentMethod      PaymentMethod    @default(ONLINE_MOCK)
+
+  // Payer Information
+  payerName          String
+  payerPhone         String
+  payerEmail         String?
+  isAdultConfirmed   Boolean          @default(true)
+
+  // Counter Booking Audit
+  issuedByAdminId    String?
+  issuedByAdmin      StaffUser?       @relation("IssuedByAdmin", fields: [issuedByAdminId], references: [id])
+
+  // Physical Pass Binding & Anti-Fraud
+  physicalPassCode   String?          @unique // e.g., "PHY-4M8R9W2T"
+  isDigitalQrRevoked Boolean          @default(false)
+  physicalIssuedAt   DateTime?
+  physicalIssuedById String?
+  physicalIssuedBy   StaffUser?       @relation("PhysicalIssuedBy", fields: [physicalIssuedById], references: [id])
+
+  // Totals & Gate State
+  totalAmount        Int
+  dandiyaCount       Int              @default(0)
+  dandiyaGiven       Boolean          @default(false)
+  checkedInDates     String[]         @default([]) // e.g., ["2026-10-15", "2026-10-16"]
+
+  items              BookingItem[]
+  checkInLogs        CheckInLog[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+}
+
+model BookingItem {
+  id            String   @id @default(uuid())
+  bookingId     String
+  booking       Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  passType      PassType
+  quantity      Int
+  selectedDates String[]
+  unitPrice     Int
+  subtotal      Int
+}
+
+model CheckInLog {
+  id           String     @id @default(uuid())
+  bookingId    String
+  booking      Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  gateId       String?
+  gate         Gate?      @relation(fields: [gateId], references: [id])
+  gatekeeperId String?
+  gatekeeper   StaffUser? @relation(fields: [gatekeeperId], references: [id])
+  scannedCode  String     // Either GRB-XXXXXXXX or PHY-XXXXXXXX
+  festivalDay  String     // e.g., "2026-10-15"
+  status       String     // "SUCCESS" | "REJECTED_REVOKED" | "REJECTED_DUPLICATE" | "REJECTED_WRONG_DATE"
+  notes        String?
+  scannedAt    DateTime   @default(now())
+}
