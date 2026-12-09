@@ -4,6 +4,16 @@ A full-stack web application built with **Next.js (App Router), TypeScript, Tail
 
 ---
 
+## Implemented Features & Design Decisions
+
+- **Public Devotee Booking (`/`):** Multi-date festival selector (with automatic past-date locking), single-day & all-days Adult/Child passes, Family Pass (2 Adults + 2 Children) with 1-click `$6/day` savings suggestion, Kids Under-5 free headcount tracking, **Standalone Dandiya-Only orders**, 18+ payer confirmation, exact 10-digit mobile validation, and simulated Card/UPI checkout.
+- **Digital Pass, PDF, Email & WhatsApp (`/booking/[code]`):** Cryptographically random `GRB-XXXXXXXX` codes & `qrToken`, itemized breakdown, collapsible **Date-Wise Headcount**, A5 PDF download (`jspdf` + `qrcode`), background-queued HTML email delivery (`after()` + `nodemailer`) with **one-time email limit** (`emailSentAt`), and WhatsApp contact-picker share.
+- **Multi-Gate QR Scanner (`/gate`):** Live camera QR scanning (`html5-qrcode`) + 2-second debounced partial search with 10-per-page pagination, **date-specific headcount**, **partial per-person check-in** (remaining group members can check in later), Dandiya handover lock, and Serializable `prisma.$transaction` duplicate/revoked QR protection.
+- **Admin Portal (`/admin`, `/admin/pos`, `/admin/physical`, `/admin/staff`):** Live 5s SWR dashboard with 2s debounced search & 10-per-page pagination (`keepPreviousData`), CSV export, dynamic festival dates & pricing controls, Walk-In Counter POS (Cash/UPI + print receipt), Physical Pass binding & digital QR revocation, and multi-gate/staff CRUD.
+- **Privacy & Theme:** Phone numbers masked to first 2 digits across all APIs/PDFs/emails, automatic Light & Dark Navratri Night theme (`prefers-color-scheme`), custom Diya SVG favicon, and mobile-friendly PWA install banner with `localStorage` dismiss persistence.
+
+---
+
 ## Prerequisites
 
 - **Node.js** (v20+ recommended)

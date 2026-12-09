@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.20",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "html5-qrcode": "^2.3.9",
