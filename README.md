@@ -107,7 +107,7 @@ pnpm exec prisma db seed
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:6541](http://localhost:6541) in your browser.
 
 ---
 
@@ -117,7 +117,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Command | Description |
 | :--- | :--- |
-| `pnpm dev` | Start Next.js development server (`http://localhost:3000`) |
+| `pnpm dev` | Start Next.js development server (`http://localhost:6541`) |
 | `pnpm build` | Build the application for production |
 | `pnpm start` | Run the production server (after `pnpm build`) |
 | `pnpm lint` | Run ESLint code quality checks |

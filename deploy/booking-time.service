@@ -1,0 +1,20 @@
+[Unit]
+Description=Shree Temple Garba 2026 (Next.js Full-Stack Booking & Gate System)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/booking-time
+Environment=NODE_ENV=production
+Environment=PORT=6541
+EnvironmentFile=/var/www/booking-time/.env
+ExecStart=/usr/bin/env pnpm start
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=booking-time
+
+[Install]
+WantedBy=multi-user.target

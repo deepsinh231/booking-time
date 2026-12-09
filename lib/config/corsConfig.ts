@@ -5,9 +5,9 @@ export function getCorsHeaders(requestOrigin: string | null): Record<string, str
     .filter(Boolean);
 
   const defaultOrigins = [
-    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:6541",
+    "http://localhost:6541",
+    "http://127.0.0.1:6541",
   ];
 
   const allowAll = configuredOrigins.includes("*");

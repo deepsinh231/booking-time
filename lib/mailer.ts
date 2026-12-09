@@ -62,7 +62,7 @@ function createSmtpTransporter() {
 }
 
 function buildBookingEmailHtml(booking: BookingWithItems): string {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:6541";
   const passUrl = `${baseUrl}/booking/${encodeURIComponent(booking.bookingCode)}`;
   const isDandiyaOnly = booking.items.length === 0 && booking.dandiyaCount > 0;
   const hc = computeHeadcountFromItems(booking.items);

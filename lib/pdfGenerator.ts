@@ -35,7 +35,7 @@ const SOURCE_LABELS: Record<string, string> = {
 export async function generateBookingPdfBuffer(
   booking: BookingWithItems
 ): Promise<Buffer> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:6541";
   const qrPayload = `${baseUrl}/gate?token=${booking.qrToken}`;
   const qrDataUrl = await QRCode.toDataURL(qrPayload, {
     errorCorrectionLevel: "H",

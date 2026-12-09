@@ -93,10 +93,13 @@ export async function verifyStaffToken(
 
 export async function setSessionCookie(token: string): Promise<void> {
   const cookieStore = await cookies();
+  const isHttpsApp = (process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith(
+    "https://"
+  );
   cookieStore.set(AUTH_CONFIG.COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.COOKIE_SECURE === "true" || isHttpsApp,
     path: "/",
     maxAge: AUTH_CONFIG.TOKEN_TTL_SECONDS,
   });
